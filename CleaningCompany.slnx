@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CleaningCompany.Domain/CleaningCompany.Domain.csproj" />
+  <Project Path="CleaningCompany.UI/CleaningCompany.UI.csproj" />
+</Solution>
