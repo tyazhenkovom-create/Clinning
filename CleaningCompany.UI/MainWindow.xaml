@@ -4,9 +4,76 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:CleaningCompany.UI"
+        xmlns:ViewModels="clr-namespace:CleaningCompany.UI.ViewModels"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="CleanPro Admin" 
+        Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen">
+    
+    <Window.DataContext>
+        <ViewModels:MainViewModel/>
+    </Window.DataContext>
 
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Меню слева -->
+        <Border Grid.Column="0" Background="#FF3F51B5">
+            <StackPanel Margin="10">
+                <TextBlock Text="CleanPro" 
+                          FontSize="24" 
+                          FontWeight="Bold"
+                          Foreground="White"
+                          Margin="0,10,0,20"/>
+
+                <Button Content="Главная" 
+                       Command="{Binding ShowDashboardCommand}"
+                       Margin="0,5"
+                       Padding="10"/>
+                <Button Content="Клиенты" 
+                       Command="{Binding ShowClientsCommand}"
+                       Margin="0,5"
+                       Padding="10"/>
+                <Button Content="Заказы" 
+                       Command="{Binding ShowOrdersCommand}"
+                       Margin="0,5"
+                       Padding="10"/>
+                <Button Content="Клинеры" 
+                       Command="{Binding ShowCleanersCommand}"
+                       Margin="0,5"
+                       Padding="10"/>
+                <Button Content="Инвентарь" 
+                       Command="{Binding ShowInventoryCommand}"
+                       Margin="0,5"
+                       Padding="10"/>
+                <Button Content="Отчёты" 
+                       Command="{Binding ShowReportsCommand}"
+                       Margin="0,5"
+                       Padding="10"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Контент -->
+        <Grid Grid.Column="1" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" 
+                      Text="{Binding CurrentTitle}" 
+                      FontSize="20" 
+                      FontWeight="Bold"
+                      Margin="0,0,0,10"/>
+
+            <Border Grid.Row="1" 
+                   BorderBrush="Gray" 
+                   BorderThickness="1">
+                <ContentControl Content="{Binding CurrentView}"/>
+            </Border>
+        </Grid>
     </Grid>
 </Window>
