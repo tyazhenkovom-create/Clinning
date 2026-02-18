@@ -10,22 +10,15 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Controls;
 
-namespace CleaningCompany.UI.ViewModels
+namespace CleaningCompany.UI.Views
 {
-    /// <summary>
-    /// Логика взаимодействия для DashboardView.xaml
-    /// </summary>
-    public partial class DashboardView : Page
+    public partial class DashboardView : UserControl
     {
         public DashboardView()
         {
             InitializeComponent();
-        }
-
-        private void InitializeComponent()
-        {
-            throw new NotImplementedException();
         }
     }
 }

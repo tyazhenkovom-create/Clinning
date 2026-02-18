@@ -3,9 +3,121 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid>
-        <TextBlock Text="Добро пожаловать в CleanPro Admin!" 
-                  FontSize="24" 
-                  HorizontalAlignment="Center" 
-                  VerticalAlignment="Center"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Приветствие -->
+        <Border Grid.Row="0" 
+                Background="#FF3F51B5" 
+                CornerRadius="10" 
+                Padding="20" 
+                Margin="0,0,0,20">
+            <StackPanel>
+                <TextBlock Text="Добро пожаловать в CleanPro Admin!" 
+                          FontSize="28" 
+                          FontWeight="Bold"
+                          Foreground="White"/>
+                <TextBlock Text="Система управления клининговой компанией" 
+                          FontSize="14" 
+                          Opacity="0.8"
+                          Foreground="White"
+                          Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Карточки статистики -->
+        <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,20">
+            <Border Background="#FFE3F2FD" CornerRadius="10" Padding="15" Margin="5">
+                <StackPanel>
+                    <TextBlock Text="📋" FontSize="24"/>
+                    <TextBlock Text="Заказов сегодня" Opacity="0.6" Margin="0,5,0,0"/>
+                    <TextBlock Text="12" FontSize="24" FontWeight="Bold" Foreground="#FF1976D2"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="#FFF3E5F5" CornerRadius="10" Padding="15" Margin="5">
+                <StackPanel>
+                    <TextBlock Text="👷" FontSize="24"/>
+                    <TextBlock Text="Активных клинеров" Opacity="0.6" Margin="0,5,0,0"/>
+                    <TextBlock Text="8" FontSize="24" FontWeight="Bold" Foreground="#FF7B1FA2"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="#FFE8F5E9" CornerRadius="10" Padding="15" Margin="5">
+                <StackPanel>
+                    <TextBlock Text="💰" FontSize="24"/>
+                    <TextBlock Text="Выручка за месяц" Opacity="0.6" Margin="0,5,0,0"/>
+                    <TextBlock Text="245 000 ₽" FontSize="24" FontWeight="Bold" Foreground="#FF388E3C"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="#FFFFEBEE" CornerRadius="10" Padding="15" Margin="5">
+                <StackPanel>
+                    <TextBlock Text="⚠️" FontSize="24"/>
+                    <TextBlock Text="Низкий запас" Opacity="0.6" Margin="0,5,0,0"/>
+                    <TextBlock Text="3 позиции" FontSize="24" FontWeight="Bold" Foreground="#FFD32F2F"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Быстрые действия и информация -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" 
+                    Background="#FFFFF8E1" 
+                    CornerRadius="10" 
+                    Padding="20" 
+                    Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="⚡ Быстрые действия" 
+                              FontSize="18" 
+                              FontWeight="Bold"
+                              Margin="0,0,0,15"/>
+
+                    <Button Content="➕ Новый заказ"
+                            Margin="0,5"
+                            Padding="10,8"
+                            HorizontalAlignment="Stretch"
+                            Background="#FF3F51B5"
+                            Foreground="White"/>
+                    <Button Content="➕ Добавить клиента"
+                            Margin="0,5"
+                            Padding="10,8"
+                            HorizontalAlignment="Stretch"
+                            Background="#FF4CAF50"
+                            Foreground="White"/>
+                    <Button Content="📦 Приём инвентаря"
+                            Margin="0,5"
+                            Padding="10,8"
+                            HorizontalAlignment="Stretch"
+                            Background="#FFFF9800"
+                            Foreground="White"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" 
+                    Background="#FFE0F7FA" 
+                    CornerRadius="10" 
+                    Padding="20" 
+                    Margin="10,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="📅 Заказы на сегодня" 
+                              FontSize="18" 
+                              FontWeight="Bold"
+                              Margin="0,0,0,15"/>
+                    <TextBlock Text="• Генеральная уборка - ул. Ленина 15" Opacity="0.7"/>
+                    <TextBlock Text="• Поддерживающая - пр. Мира 42" Opacity="0.7" Margin="0,5"/>
+                    <TextBlock Text="• Мойка окон - ул. Гагарина 8" Opacity="0.7" Margin="0,5"/>
+                    <TextBlock Text="• Послеремонтная - ул. Пушкина 25" Opacity="0.7" Margin="0,5"/>
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </UserControl>
