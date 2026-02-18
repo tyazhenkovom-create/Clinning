@@ -9,10 +9,10 @@ namespace CleaningCompany.UI
         {
             base.OnStartup(e);
 
-            // Инициализация базы данных
+            // Инициализация базы данных с тестовыми данными
             using (var context = new CleaningDbContext())
             {
-                context.Database.EnsureCreated();
+                DbInitializer.Initialize(context);
             }
 
             // Запуск главного окна

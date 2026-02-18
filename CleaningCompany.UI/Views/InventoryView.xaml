@@ -50,7 +50,7 @@
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
                                         <Style.Triggers>
-                                            <DataTrigger Binding="{Binding CurrentQuantity}" Value="{Binding MinQuantity}">
+                                            <DataTrigger Binding="{Binding SomeProperty}" Value="SomeValue">
                                                 <Setter Property="Text" Value="Низкий"/>
                                                 <Setter Property="Foreground" Value="Red"/>
                                             </DataTrigger>
